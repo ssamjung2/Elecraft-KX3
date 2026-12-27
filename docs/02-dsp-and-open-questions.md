@@ -1,0 +1,65 @@
+# DSP & open questions
+
+> **Status:** The SHARC DSP image (`fdsp0152.hex`, v01.52) is identified but essentially
+> un-analyzed. This doc records what is known, why it resists static analysis, and the
+> prioritized list of unresolved items across both processors.
+
+## The SHARC DSP image
+
+The signal chain — I/Q sampling, filtering, demodulation, AGC, noise reduction — runs on
+the **Analog Devices ADSP-21479 SHARC**, a 32-bit floating-point DSP, from
+`fdsp0152.hex`. From the schematic this is the part wired to the codec and the receive
+front end; the control MCU talks to it over a control link.
+
+**Why it's opaque.** There is no mainstream, freely-available disassembler for the
+ADSP-2147x SHARC instruction set. General-purpose tools (Ghidra, rizin, objdump) have no
+SHARC processor module, and the REA toolkit's loaders don't cover it either. In practice
+Analog Devices' **CrossCore Embedded Studio / VisualDSP++** is the only toolchain that
+understands the ISA, and it's a development environment, not a reverse-engineering suite.
+Until a SHARC disassembler is in hand, this half of the radio can only be described
+structurally, not read.
+
+**What would open it.** A SHARC disassembler (even a partial one driven from the
+ADSP-2147x programming reference), or runtime observation — a logic-analyzer capture of
+the MCU↔DSP control link to learn the command vocabulary the MCU uses to drive the DSP.
+That link is the seam between the mapped half and the opaque half.
+
+## Open questions
+
+### Control MCU (PIC18F87K22) — mostly tractable statically
+
+- **Command → handler dispatch.** The two-letter CAT codes at `0x1DA53` are matched, but
+  the handler bodies are reached through a computed `TBLPTR` (loaded from `0x0980`/`0x0981`
+  via the flash-read helper at `CODE:000548`), not a static pointer table. Tracing the
+  dispatch comparison logic would bind each command to its handler.
+- **The rest of the CAT set.** ~65 published CAT commands are not in the `0x1DA53` table.
+  Are they a second table, or a comparison tree?
+- **Attribute/offset tables.** Pin the meaning of each `0x1DA86` attribute bit and each
+  `0x1DAA0` offset.
+- **Settings store.** The KX3 keeps menu settings, calibration, messages, and macros in
+  non-volatile storage. The EEPROM/parameter layout has not yet been mapped (the PX3
+  project did this for its radio and is a useful model).
+- **Firmware update.** The MCU's loader framing and any integrity check (checksum vs.
+  signature) are unanalyzed. On the PX3 this turned out to be a plain additive checksum
+  with no signature; whether the KX3 is similar is **unknown** and should not be assumed.
+
+### DSP (ADSP-21479) — needs tooling or bench truth
+
+- The entire signal chain: filter design, demod, AGC, NR algorithms.
+- The MCU↔DSP control protocol.
+- Firmware-update path for the DSP image.
+
+## How to help
+
+The two most leveraged contributions:
+
+1. **A SHARC disassembler setup** for the ADSP-2147x — opens the DSP half wholesale.
+2. **A logic-analyzer capture** of the MCU↔DSP link, or a serial capture of CAT
+   exchanges — turns the computed-pointer dispatch and the DSP command vocabulary from
+   guesswork into observation.
+
+See [CONTRIBUTING.md](../CONTRIBUTING.md) for the workflow and the verification standard.
+
+---
+
+*[Back to README](../README.md)*

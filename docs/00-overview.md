@@ -1,0 +1,92 @@
+# Overview & architecture
+
+> **Status:** Static analysis of firmware `fmcu0302.hex` (control MCU, v03.02) and
+> `fdsp0152.hex` (DSP, v01.52), cross-checked against the KX3 schematic (Dec 2012) and
+> the K3S/K3/KX3/KX2 Programmer's Reference. Not verified on hardware.
+
+The KX3 is a software-defined, direct-conversion HF/6 m transceiver. Where the PX3
+panadapter is one microcontroller driving a screen, the KX3 splits its work across **two
+processors** with very different jobs — and very different accessibility to analysis.
+
+## At a glance
+
+```mermaid
+flowchart LR
+    subgraph Front[Operator / host]
+        FP[Front panel:<br/>knobs, keys, VFO]
+        PC[PC / PX3<br/>CAT serial]
+    end
+    subgraph MCU[PIC18F87K22 — control MCU · fmcu0302.hex]
+        PARSE[CAT command parser]
+        MENU[Menu system +<br/>MENU label table]
+        KEYER[Keyer / Morse table]
+        STATE[Radio state,<br/>settings in EEPROM]
+    end
+    subgraph DSP[ADSP-21479 SHARC — DSP · fdsp0152.hex]
+        IQ[I/Q sampling]
+        FILT[Filtering / demod /<br/>AGC / NR]
+    end
+    FP --> MENU
+    PC --> PARSE
+    PARSE --> STATE
+    MENU --> STATE
+    STATE <-->|control link| DSP
+    IQ --> FILT
+    FILT -->|audio| OUT[Speaker / line / data]
+```
+
+## The two processors
+
+| | Control MCU | DSP |
+| --- | --- | --- |
+| **Part** | Microchip PIC18F87K22 | Analog Devices ADSP-21479 (SHARC) |
+| **Class** | 8-bit, banked, Harvard | 32-bit floating-point DSP |
+| **Firmware** | `fmcu0302.hex` (v03.02) | `fdsp0152.hex` (v01.52) |
+| **Owns** | Front panel, menu, CAT parser, keyer, settings | I/Q, filtering, demodulation, AGC, noise reduction |
+| **Analysis state** | **Substantially mapped** — 1,572 functions | **Barely opened** — no mainstream disassembler |
+
+The division is the key orientation fact: **the MCU is the operator's radio, the DSP is
+the radio's radio.** Anything the user *touches* — a menu entry, a CAT command, the keyer
+— lives in the PIC18 image and is readable. Anything in the *signal path* — the actual
+receive/transmit DSP — lives in the SHARC image and is, for now, opaque. Knowing which
+processor owns a feature saves a lot of fruitless searching.
+
+## Control MCU (PIC18F87K22)
+
+- **Core.** 8-bit PIC18, Harvard, with the usual PIC18 wrinkles that shape the analysis:
+  data memory is **banked** (selected by the `BSR` register) and much of it is reached
+  **FSR-indirect** (computed pointers), while program-memory constant tables are read
+  **byte-by-byte through `TBLPTR`**. The practical consequence: the decompiler records
+  **no absolute cross-references** to computed data addresses or to flash-table bases, so
+  tables have to be found by their *contents* (readable strings) rather than by xref.
+- **Disassembler target.** The PIC18 instruction set — in Ghidra terms the
+  `PIC-18:LE:24:PIC-18` processor.
+- **Entry points.** Reset vector `GOTO 0x324`; the high-priority interrupt handler
+  `GOTO 0x820`.
+- **Flash.** 128 KB. 1,572 functions were recovered after auto-analysis plus a link-sweep
+  pass; the rich constant region (`0x1D4xx`–`0x1F2xx`) holds the menu, command, Morse,
+  and status tables documented in the [command & menu map](01-command-and-menu-map.md).
+
+## DSP (ADSP-21479 SHARC)
+
+The DSP image (`fdsp0152.hex`) is a 32-bit floating-point SHARC program. There is **no
+mainstream disassembler** for the ADSP-2147x SHARC instruction set — Analog Devices'
+CrossCore / VisualDSP++ toolchain is effectively the only option, and it is a development
+environment rather than a reverse-engineering tool. As a result this half of the radio is
+documented only at the level of "here is the image and what it must be doing." See
+[DSP & open questions](02-dsp-and-open-questions.md).
+
+## Firmware images
+
+| Image | Processor | Version | Role |
+| --- | --- | --- | --- |
+| `fmcu0302.hex` | PIC18F87K22 | 03.02 | Control MCU — front panel, menu, CAT, keyer |
+| `fdsp0152.hex` | ADSP-21479 | 01.52 | DSP — the signal chain |
+
+Both are standard Intel HEX. The decoded flat images used by the disassembler are
+`reverse-engineering/fmcu.bin` and `fdsp.bin`. The original `.hex` files are **not** in
+this repo (they're Elecraft's copyrighted firmware) — supply your own.
+
+---
+
+*Next: [Command & menu map →](01-command-and-menu-map.md) · [Back to README](../README.md)*

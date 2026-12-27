@@ -1,0 +1,21 @@
+# The original Elecraft firmware images — never publish.
+*.hex
+fmcu0302.hex
+fdsp0152.hex
+
+# Raw disassembly / decompilation / decoded binaries are derivative works of
+# Elecraft's copyrighted firmware. Un-comment the next line to ship only the
+# docs, diagrams, Ghidra scripts, and the decoded command/menu tables (recommended).
+# reverse-engineering/
+
+# But always keep the scripts (they regenerate the listings from the HEX)
+# and the original analysis tables:
+!reverse-engineering/scripts/
+!reverse-engineering/command_table.csv
+!reverse-engineering/menu_labels.txt
+
+# macOS
+.DS_Store
+
+# Local copies of Elecraft's copyrighted manuals — keep local, don't publish.
+manuals/*.pdf
