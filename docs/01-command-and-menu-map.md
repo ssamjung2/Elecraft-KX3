@@ -84,16 +84,31 @@ menu (compare the PX3's "tech mode").
 
 ## Menu help text
 
-Each menu item has descriptive help text, concatenated in flash from about **`0x1E30D`**
-onward. These are the one-line descriptions the radio shows. A few read directly from the
-image (illustrative, confirmed bytes):
+Every menu item has a one-line help/description string — the text the radio shows for that
+item, prefixed by its default value in parentheses. These are concatenated in flash in the
+block **`0x1E1F6`–`0x1EFB9`**, stored in **reverse-alphabetical** order (mirroring the
+`0x1D47B` label table), with two late-added items (`2M/4M`, `TX 2-TONE`) appended out of
+order at the end. 74 entries were recovered — the full set is in
+[`reverse-engineering/menu_help.txt`](../reverse-engineering/menu_help.txt).
 
-- `(600) RPTR OFFSET, KHZ (ALT SELECTS +/-/OFF)` — repeater offset
-- `(FUNC) ASSIGNS PF1-PF2 TO MACROS SET UP USING KX3 UTILITY`
-- `(HAND) SELECT KXPD3'S LEFT PADDLE FUNC, OR HANDKEY`
-- `(NOT INST) TO START CHARGE, SELECT TIME; REQUIRES NIMH BATT AND KXBC3`
-- `SET XVTR ADDR (FOR KX3-2M, USE 'INT TRN0')`
-- `KX3 SERIAL #`
+The help lines pair cleanly with the MENU labels. A representative sample:
+
+| MENU label | Help text (default in parentheses) |
+| --- | --- |
+| `AF LIM` | `(NOR) AF LIMITER THR (AGC OFF)` |
+| `AGC THR` | `(5) AGC THRESHOLD; TAP 1-6 FOR OTHER AGC PARAMS` |
+| `BND MAP` | `(IN) OUT=BAND UP/DN SKIPS THIS BAND` |
+| `CW IAMB` | `(A) IAMBIC MODE; B=INSERT ELEMENT ON SQUEEZE RELEASE` |
+| `CW WGHT` | `(1.25) KEYING WEIGHT; TAP 5 TO ENABLE CW/SSB VFO OFS; SEE MANUAL` |
+| `REF CAL` | `REF OSC FREQ; TAP RATE FOR 10/100 HZ STEPS; TAP SPOT TO ZERO-BEAT A REF SIGNAL` |
+| `RPT OFS` | `(600) RPTR OFFSET, KHZ (ALT SELECTS +/-/OFF)` |
+| `RX NR` | `TAP 1/2/3 TO SET UP RX NR; 1=BETA, 2=DECAY, 3=MIX (WET/DRY); HOLD CLR TO RESET` |
+| `TXCRNUL` | `TAP XMIT, THEN TAP 1=TXI OR 2=TXQ AND NULL TX CARRIER USING VFO A ...; PER-BAND` |
+| `XV? ADR` | `(TRNX) TAP 1-9; SET XVTR ADDR (FOR KX3-2M, USE 'INT TRN0')` |
+
+The help text also names several options and accessories by part number (`KXFL3`, `KXBC3`,
+`KXPA100`, `KXPD3`, `MH3`) — a useful cross-reference when tracing the code that reads
+those settings.
 
 ## The Morse character table
 
@@ -120,6 +135,13 @@ At **`0x1F008`** is a block of 7–8 character status/fault labels shown on the 
 
 Immediately after are the transmit **power-level** labels `320 240 160 080 040 020 010
 005` (deci-watts: 32.0 W down to 0.5 W).
+
+A separate block at **`0x1E0D2`–`0x1E178`** holds the **protection-action** strings — the
+graduated responses to over-current and over-temperature: `TX HiCur->3W`, `TX HiCur->5W`,
+`TX HiCur->Exit TX`, `RX HiCur->Pwr OFF`, `RX HiCur->AF Gain Drop`, `HiTemp->Pwr OFF`,
+`HiTemp->5W`, `HiTemp->Exit TX`, with the short banners `HI CUR`, `HI TEMP`, and `PENDING`.
+They show the KX3 folding back power, dropping gain, or shutting down as current or
+temperature climbs.
 
 ## Method & open questions
 
