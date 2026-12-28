@@ -2,8 +2,7 @@
 
 Technical analysis, documentation, and diagrams for the **Elecraft KX3** transceiver's
 firmware. The goal is the same as the companion [PX3 project](https://github.com/ssamjung2/Elecraft-PX3):
-make the KX3's design legible — enough that someone new can understand how it works and
-how a firmware mod or hack could be built.
+make the KX3's design legible — enough that someone new can understand how it works and how it's built.
 
 Unlike the PX3 (a single display processor), the KX3 is a **two-processor radio**:
 
@@ -72,17 +71,6 @@ while the **SHARC DSP is barely opened** — see
 
 ---
 
-## Can I mod it?
-
-Too early to say with the confidence the PX3 notes offer. The KX3 is a licensed
-transmitter, so any change that touches on-air behavior is the operator's responsibility
-to keep within their license and local regulations — treat this as study material, not a
-flashing guide. What's mapped so far (the CAT command set and the menu system on the
-control MCU) is the natural place to *understand* the radio; the firmware-update framing
-and any integrity check have **not** yet been analyzed on the KX3.
-
----
-
 ## Caveats before you publish this repo
 
 - **Copyright.** The write-ups, diagrams, and the decoded command/menu tables are
@@ -95,9 +83,7 @@ and any integrity check have **not** yet been analyzed on the KX3.
   shipping only the docs, diagrams, scripts, and the decoded tables — or ask Elecraft.
   **Do not** commit the original `fmcu0302.hex` / `fdsp0152.hex` images.
 - **Not Elecraft.** This is independent, unofficial work. It is not endorsed by or
-  affiliated with Elecraft. Firmware you build from it is yours; flashing it is at your
-  own risk, and anything that changes on-air behavior is your responsibility to keep
-  within your license and local regulations.
+  affiliated with Elecraft.
 
 ---
 
