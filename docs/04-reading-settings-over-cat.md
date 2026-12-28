@@ -57,6 +57,14 @@ address/length arguments and observe) or by tracing its handler in the MCU image
 next step if you want the true byte-level map to pair with the
 [stored-settings](03-stored-settings.md) analysis.
 
+Static tracing did **not** isolate the `ER` handler: `ER`/`EW` are not in the firmware's
+command-code table, and the non-tabled commands use computed dispatch (no plain
+character-compare immediates to grep) — the same wall as the handler dispatch. So the
+practical route is empirical: the `er-probe` mode of
+[`kx3_cat.py`](../reverse-engineering/scripts/kx3_cat.py) sends **read-only** `ER` variants
+and logs the responses, from which the address/length/response framing can be inferred.
+The probe never sends `EW`, so it cannot modify the radio.
+
 ## Bonus — `DL` (DSP command trace)
 
 `DL3;` turns on DSP command debugging: the MCU echoes **every command it sends to the
