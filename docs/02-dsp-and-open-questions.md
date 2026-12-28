@@ -63,3 +63,7 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for the workflow and the verification 
 ---
 
 *[Back to README](../README.md)*
+
+## See also
+
+- [How the two processors talk to each other](06-processor-interconnect.md) — the MCU↔DSP handshake, the SPI boot/reflash path, and the host-serial link.
