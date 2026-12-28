@@ -1,0 +1,79 @@
+# Elecraft KX3 MENU <-> CAT access map
+# menu_label: as stored in firmware table @0x1D47B (see menu_labels.txt)
+# mn: MN command number (KX3 Pgmrs Ref G5, Table 6). mp_access: yes=readable/settable via MP;
+#   MQ=use 16-bit MQ; no=use UP/DN+DS. mp_bits_or_notes: MP bit-field semantics where applicable.
+menu_label,mn,mp_access,mp_bits_or_notes
+ALARM,000,yes,bit4=on/off
+CW IAMB,001,yes,bit7=mode A(0)/B(1)
+MSG RPT,005,yes,
+RPT OFS,007,yes,
+RX EQ,008,no,8 EQ bands; use DS/keys
+TX EQ,009,no,8 EQ bands; see TE command
+VOX GN,010,yes,
+CW WGHT,012,yes,
+2 TONE,013,no,
+TX DLY,016,yes,
+FM MODE,018,yes,bit7=disabled/enabled
+FM DEV,021,yes,
+ATU MD,023,yes,
+BAT MIN,024,yes,
+SER NUM,026,no,read-only serial #
+FW REVS,028,no,see RV command
+AUTOINF,045,yes,
+AF LIM,047,yes,
+LCD TST,052,no,
+RS232,057,no,baud; see BR command
+TUN PWR,058,yes,
+SMTR MD,060,yes,bit7=nor(relative)/absolute
+REF CAL,062,no,oscillator cal
+SW TEST,070,no,
+SW TONE,071,yes,bits0-2=CW fb WPM; bit6=CW UI; bit7=tones on/off
+TECH MD,072,yes,bit2=off/on (unlocks tech entries via MN/MP)
+TIME,073,no,clock
+AGC THR,074,yes,
+BND MAP,076,yes,bit5=in/out
+MIC BTN,082,yes,bit0=PTT dis/en; bit2=UP/DN dis/en
+VFO CTS,084,yes,
+VFO OFS,087,yes,bit0=coarse-offset ctrl disabled/enabled
+WATTMTR,088,yes,
+XVx ON,089,no,transverter bank x=1-9
+XVx RF,090,no,"transverter band, MHz"
+XVx IF,091,no,"transverter IF, MHz"
+XVx PWR,092,no,transverter power
+XVx OFS,093,no,transverter freq offset
+XVx ADR,094,no,transverter address
+TX ESSB,096,yes,bit0=off/on
+TX GATE,101,yes,bit1=off/on
+VFO CRS,104,yes,bits2-3=coarse-tuning selection
+AFX MD,105,yes,delay=stereo
+MACRO x,110,no,8 macros; set via KX3 Utility
+ATU DATA,112,yes,bit3=SET1(0)/SET2(1)
+VFO NR,119,yes,bit5=on/off
+CW KEY1,120,yes,bit0=tip dot/dash; bit1=paddle/hand-key
+CW KEY2,121,yes,bit4=tip dot/dash; bit5=paddle/hand-key
+VOX INH,122,yes,
+RX I/Q,123,yes,bit2=off/on
+RX ISO,124,yes,
+RXSBNUL,125,yes,RX opposite-sideband null
+AM MODE,126,yes,bit6=disabled/enabled
+TXSBNUL,127,yes,TX opposite-sideband null
+AGC MD,128,yes,bit0=on/off
+AGC SPD,129,yes,bit1=slow/fast
+TX BIAS,130,no,
+TX GAIN,131,no,
+TXCRNUL,132,MQ,"16-bit, use MQ (TX carrier null)"
+AUTOOFF,133,yes,
+RX XFIL,134,yes,bit1=KXFL3 not-installed/installed
+MICBIAS,135,yes,bit4=off/on
+PREAMP,136,yes,"bit0=10dB, bit1=20dB, both=30dB"
+BAT CHG,137,yes,
+BKLIGHT,138,yes,
+COR LVL,139,yes,
+DUAL RX,140,yes,bit4=off/on
+ACC2 IO,141,yes,
+RX SHFT,142,yes,bit0=nor/8.0 kHz
+RX NR,143,yes,
+PBT SSB,144,yes,bit7=lohicut/nor(width-shift)
+LED BRT,145,yes,
+PA MODE,146,yes,
+2M MODE,147,yes,KX3-2M module

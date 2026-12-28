@@ -54,7 +54,7 @@ That link is the seam between the mapped half and the opaque half.
 The two most leveraged contributions:
 
 1. **A SHARC disassembler setup** for the ADSP-2147x — opens the DSP half wholesale.
-2. **A logic-analyzer capture** of the MCU↔DSP link, or a serial capture of CAT
+2. **A `DL3` serial trace** of the MCU↔DSP link (the MCU echoes every DSP command to the serial port — see [Reading settings over CAT](04-reading-settings-over-cat.md)), or a **logic-analyzer capture** of that link, or a serial capture of CAT
    exchanges — turns the computed-pointer dispatch and the DSP command vocabulary from
    guesswork into observation.
 

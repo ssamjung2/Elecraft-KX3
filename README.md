@@ -29,7 +29,8 @@ New to this? Read in this order:
    command-code table, the full MENU label set, the menu help text, the Morse character
    table, and the status/fault strings.
 3. **[Stored settings](docs/03-stored-settings.md)** — the non-volatile memory map: the I2C config EEPROM, the SPI EEPROM, and the SPI flash the DSP boots from (and the MCU can reprogram).
-4. **[DSP & open questions](docs/02-dsp-and-open-questions.md)** — what's known about the
+4. **[Reading settings over CAT](docs/04-reading-settings-over-cat.md)** — reading/setting every menu value over the serial port (`MN`/`MP`/`MQ`), the raw `ER`/`EW` EEPROM commands, and the `DL` DSP-command trace.
+5. **[DSP & open questions](docs/02-dsp-and-open-questions.md)** — what's known about the
    SHARC DSP image, why it resists static analysis, and the prioritized list of what's
    still unresolved on both processors.
 

@@ -25,6 +25,9 @@ Terms and abbreviations used throughout these notes.
 | **25LC512** | An external Microchip SPI serial EEPROM (64 KB) on the MCU — the likely home of messages, macros, and bulk per-band data. |
 | **M25PX16** | An external Micron SPI NOR flash (2 MB) that the SHARC DSP boots from; the MCU can erase/reprogram it (the DSP firmware-update path). |
 | **MSSP** | Master Synchronous Serial Port — the PIC18 peripheral that implements the I2C (to the 24LC16) and SPI (to the 25LC512 / M25PX16) buses. |
+| **MN / MP / MQ** | CAT menu-parameter commands. `MN` selects a menu entry by number; `MP` reads/sets its 8-bit value, `MQ` the 16-bit value. The documented way to read/set settings over the serial port. |
+| **ER / EW** | Undocumented ("internal use only") CAT commands that read/write the config EEPROM by raw address — the KX3 analogue of the PX3's `#ER`/`#EW`. |
+| **DL** | CAT command that echoes every MCU→DSP command to the serial port (`DL3` on, `DL2` off) — a trace of the otherwise-opaque DSP link. |
 | **Intel HEX** | The text firmware-file format (`.hex`) Elecraft distributes. Decoded here into flat `.bin` images for the disassembler. |
 | **Ghidra** | The reverse-engineering suite used here (with its PIC-18 processor module) to disassemble and decompile the control-MCU firmware. |
 | **SHARC disassembler** | What's *missing* — there is no mainstream disassembler for the ADSP-2147x ISA, which is why the DSP image is unanalyzed. |

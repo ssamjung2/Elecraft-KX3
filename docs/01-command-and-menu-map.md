@@ -80,7 +80,7 @@ XV? ADR
 ```
 
 The `XV? …` block is the transverter sub-menu. `TECH MD` is the hidden technician/service
-menu (compare the PX3's "tech mode").
+menu (compare the PX3's "tech mode"). Each label also maps to a CAT menu number (`MN`) and, for most, direct `MP`/`MQ` read/write — see [Reading settings over CAT](04-reading-settings-over-cat.md) and [`menu_cat_map.csv`](../reverse-engineering/menu_cat_map.csv).
 
 ## Menu help text
 
