@@ -21,6 +21,10 @@ Terms and abbreviations used throughout these notes.
 | **Morse table** | The keyer/CW character lookup at `0x1D812`, in the classic dit/dah binary-tree order. |
 | **TECH MD** | The hidden technician/service menu entry. |
 | **XV? …** | The transverter sub-menu (`XV? ON/RF/IF/PWR/OFS/ADR`). |
+| **24LC16** | The external Microchip I2C serial EEPROM (2 KB) at bus address `0x50` — the KX3's config/calibration store. |
+| **25LC512** | An external Microchip SPI serial EEPROM (64 KB) on the MCU — the likely home of messages, macros, and bulk per-band data. |
+| **M25PX16** | An external Micron SPI NOR flash (2 MB) that the SHARC DSP boots from; the MCU can erase/reprogram it (the DSP firmware-update path). |
+| **MSSP** | Master Synchronous Serial Port — the PIC18 peripheral that implements the I2C (to the 24LC16) and SPI (to the 25LC512 / M25PX16) buses. |
 | **Intel HEX** | The text firmware-file format (`.hex`) Elecraft distributes. Decoded here into flat `.bin` images for the disassembler. |
 | **Ghidra** | The reverse-engineering suite used here (with its PIC-18 processor module) to disassemble and decompile the control-MCU firmware. |
 | **SHARC disassembler** | What's *missing* — there is no mainstream disassembler for the ADSP-2147x ISA, which is why the DSP image is unanalyzed. |

@@ -36,9 +36,9 @@ That link is the seam between the mapped half and the opaque half.
   Are they a second table, or a comparison tree?
 - **Attribute/offset tables.** Pin the meaning of each `0x1DA86` attribute bit and each
   `0x1DAA0` offset.
-- **Settings store.** The KX3 keeps menu settings, calibration, messages, and macros in
-  non-volatile storage. The EEPROM/parameter layout has not yet been mapped (the PX3
-  project did this for its radio and is a useful model).
+- **Settings store.** Mapped at the device level in [Stored settings](03-stored-settings.md):
+  an I2C 24LC16 EEPROM, an SPI 25LC512 EEPROM, and an SPI M25PX16 flash. The remaining
+  bench-tier item is the per-offset layout (which byte holds which setting).
 - **Firmware update.** The MCU's loader framing and any integrity check (checksum vs.
   signature) are unanalyzed. On the PX3 this turned out to be a plain additive checksum
   with no signature; whether the KX3 is similar is **unknown** and should not be assumed.
@@ -47,7 +47,7 @@ That link is the seam between the mapped half and the opaque half.
 
 - The entire signal chain: filter design, demod, AGC, NR algorithms.
 - The MCU↔DSP control protocol.
-- Firmware-update path for the DSP image.
+- Firmware-update path for the DSP image — the SHARC boots from the M25PX16 SPI flash, which the MCU can erase/reprogram (see [Stored settings](03-stored-settings.md)); the command sequence and any image verification are still to be traced.
 
 ## How to help
 

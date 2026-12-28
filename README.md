@@ -28,7 +28,8 @@ New to this? Read in this order:
 2. **[Command & menu map](docs/01-command-and-menu-map.md)** — the CAT serial parser, the
    command-code table, the full MENU label set, the menu help text, the Morse character
    table, and the status/fault strings.
-3. **[DSP & open questions](docs/02-dsp-and-open-questions.md)** — what's known about the
+3. **[Stored settings](docs/03-stored-settings.md)** — the non-volatile memory map: the I2C config EEPROM, the SPI EEPROM, and the SPI flash the DSP boots from (and the MCU can reprogram).
+4. **[DSP & open questions](docs/02-dsp-and-open-questions.md)** — what's known about the
    SHARC DSP image, why it resists static analysis, and the prioritized list of what's
    still unresolved on both processors.
 
