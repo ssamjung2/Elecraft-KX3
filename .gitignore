@@ -15,6 +15,7 @@ fdsp0152.hex
 !reverse-engineering/menu_labels.txt
 !reverse-engineering/menu_help.txt
 !reverse-engineering/menu_cat_map.csv
+!reverse-engineering/morse_table.csv
 
 # macOS
 .DS_Store

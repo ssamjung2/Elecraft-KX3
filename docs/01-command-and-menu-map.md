@@ -112,12 +112,22 @@ those settings.
 
 ## The Morse character table
 
-At **`0x1D812`** is the keyer/CW character table. The ordering is the classic Morse
-binary-tree layout — reading by increasing dit/dah length gives
-`E T I N A M S D R G U K W O H B L Z F C P …` — alongside the full alphabet block at
-`0x1D919` (`-ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789*+/@_`) and the prosigns `BT` `SK` `KN`
-`AR` `AS` `VE` `AA`. This is both the CW **decode** lookup and the **send** source for
-canned messages.
+The CW region at `0x1D812` holds three related tables.
+
+**The decode tree (`0x1D82B`).** Received CW is decoded through a length-indexed tree: it is
+split into blocks by code length L (2^L entries each), and within a block the entry index is
+the code read **little-endian** — the first element is bit 0, with dit = 0 and dah = 1. So
+`.`→E, `-`→T; `..`→I, `-.`→N, `.-`→A, `--`→M; `...`→S, `-..`→D, and so on. The full decoded
+map (50 defined codes) is in
+[`reverse-engineering/morse_table.csv`](../reverse-engineering/morse_table.csv) — standard
+ITU Morse for letters, digits, and the usual punctuation.
+
+**The prosign map (`0x1D814`).** Seven entries pair a decoded character with its prosign
+name, for display: `=`→BT, `*`→SK, `(`→KN, `+`→AR, `%`→AS, `!`→VE, `_`→AA.
+
+**The send/alphabet table (`0x1D919`).** `-ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789*+/@_` — the
+character set used on the send side (keyer and canned messages), distinct from the decode
+tree above.
 
 ## Status & fault strings
 

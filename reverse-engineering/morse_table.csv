@@ -1,0 +1,63 @@
+# Elecraft KX3 Morse (CW) decode table
+# Source: fmcu0302.hex (v03.02), decode tree @0x1D82B.
+# Scheme: blocks by code length L (2^L entries); within a block the index is the
+#   code read little-endian (first element = bit0, dit=0 / dah=1). 0x00 = undefined.
+morse,char,length
+.,E,1
+-,T,1
+..,I,2
+-.,N,2
+.-,A,2
+--,M,2
+...,S,3
+-..,D,3
+.-.,R,3
+--.,G,3
+..-,U,3
+-.-,K,3
+.--,W,3
+---,O,3
+....,H,4
+-...,B,4
+.-..,L,4
+--..,Z,4
+..-.,F,4
+-.-.,C,4
+.--.,P,4
+...-,V,4
+-..-,X,4
+.-.-,_,4
+--.-,Q,4
+..--,t,4
+-.--,Y,4
+.---,J,4
+.....,5,5
+-....,6,5
+.-...,%,5
+--...,7,5
+---..,8,5
+...-.,!,5
+-..-.,/,5
+.-.-.,+,5
+-.--.,(,5
+----.,9,5
+....-,4,5
+-...-,=,5
+...--,3,5
+..---,2,5
+.----,1,5
+-----,0,5
+..--..,?,6
+.--.-.,@,6
+-....-,-,6
+...-.-,*,6
+.-.-.-,.,6
+--..--,",",6
+# Prosign map @0x1D814 (decoded char -> prosign name):
+#   = = BT
+#   * = SK
+#   ( = KN
+#   + = AR
+#   % = AS
+#   ! = VE
+#   _ = AA
