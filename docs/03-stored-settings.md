@@ -79,6 +79,16 @@ The byte-level SPI transfer primitives are `FUN_CODE_01F820` / `FUN_CODE_01F920`
 `FUN_CODE_00B93A`. The presence of **erase** and **RDID** on the MCU side is what confirms
 the MCU can reprogram the SHARC's boot flash, not merely read it.
 
+The commands are issued through a structured **build-and-dispatch** mechanism rather than
+inline bit-banging: a routine such as `FUN_CODE_0032E8` assembles a small command
+descriptor — a header byte, the opcode (e.g. `0xD8`), a length, and the target address
+(left-shifted to sector granularity) — and hands it to a dispatch helper. The erase, RDID,
+and power-down paths are clear. The **page-program path and any image verification**
+(read-back compare or checksum) could **not** be pinned down statically: the receive path
+that takes a new DSP image over the serial link wasn't traced, and the PIC18's heavy reuse
+of scratch registers obscures the program loop. Whether the MCU validates the image before
+re-enabling `BOOTSPI` is therefore still open.
+
 ## The settings engine
 
 The large consumers of the EEPROM read wrapper are `FUN_CODE_00FDAA` (~6.4 KB) and
