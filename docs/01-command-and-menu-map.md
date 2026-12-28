@@ -14,7 +14,7 @@ table, and the large block of human-readable tables in flash (`0x1D4xx`–`0x1F2
 ```mermaid
 flowchart TD
     RX[Serial bytes in] --> TOK[CAT tokenizer<br/>FUN_CODE_000BC0 / ~0x000EAE]
-    TOK -->|buffers at ~0x0B00<br/>count 0x04F9| TERM{terminator?<br/>; | ! @}
+    TOK -->|buffers at ~0x0B00<br/>count 0x04F9| TERM{"terminator?<br/>; #124; ! @"}
     TERM -->|yes| LOOK[Match 2-letter code<br/>against table 0x1DA53]
     LOOK --> ATTR[Attribute bits<br/>0x1DA86]
     LOOK --> OFS[Text/format offset<br/>0x1DAA0]
