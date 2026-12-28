@@ -76,6 +76,31 @@ environment rather than a reverse-engineering tool. As a result this half of the
 documented only at the level of "here is the image and what it must be doing." See
 [DSP & open questions](02-dsp-and-open-questions.md).
 
+## Hardware building blocks
+
+From the KX3 schematic, the main ICs and their roles — a functional summary (not a reproduction
+of the schematic), included because the hardware explains a lot of the firmware:
+
+| Part | Role |
+| --- | --- |
+| **PIC18F87K22** | 8-bit control MCU — front panel, menu, CAT, keyer |
+| **ADSP-21479 (SHARC)** | 32-bit floating-point DSP — the signal chain |
+| **TLV320AIC3105** | stereo audio codec (ADC + DAC) — links analog audio / baseband to the DSP |
+| **PCM1803 / PCM1773** | stereo ADC / DAC (additional audio conversion) |
+| **24LC16** | I2C config EEPROM (2 KB) |
+| **25LC512** | SPI EEPROM (64 KB) |
+| **M25PX16** | SPI NOR flash (2 MB) — the DSP boot image |
+| **MCP23xxx** | I2C GPIO expander |
+| **MCP4661** | I2C dual digital pot + EEPROM |
+| **MCP120** | reset / voltage supervisor |
+| **LT1965 / LT6230 / LM20** | LDO regulator / low-noise op-amp / temperature sensor |
+| **FST3253, FST3257, 74CBT3257** | analog switches — signal-path muxing |
+
+Two things worth carrying into the firmware reading: the SHARC boots from the **M25PX16** flash
+(which the MCU can reprogram — see [stored settings](03-stored-settings.md)), and the two extra
+I2C peripherals (MCP23xxx, MCP4661) share the bus with the 24LC16 config EEPROM, which is why
+the [I2C driver](01-command-and-menu-map.md) addresses more than one device.
+
 ## Firmware images
 
 | Image | Processor | Version | Role |
