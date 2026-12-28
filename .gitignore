@@ -36,3 +36,6 @@ local-dsp-analysis/
 
 # Extracted manual text (derivative of copyrighted manuals) — keep local.
 manuals/*.txt
+
+# Local planning/roadmap notes (modding-oriented) — keep local.
+local-notes/
