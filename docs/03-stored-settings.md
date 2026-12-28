@@ -89,6 +89,16 @@ that takes a new DSP image over the serial link wasn't traced, and the PIC18's h
 of scratch registers obscures the program loop. Whether the MCU validates the image before
 re-enabling `BOOTSPI` is therefore still open.
 
+The on-wire command format is a short descriptor built on the software stack —
+`[opcode, 0xE1, count]` — then dispatched (bulk-erase = `[0xC7, 0xE1, 0x01]`; sector-erase
+uses `0xD8`); `0xE1` reads as a constant header/framing byte (reasoned). The DSP-load
+sequence surfaces user-visible status banners — `DSP LOAD` (`0x1CBD6`), `ERASED`
+(`0x1CF4C`), `DSPINFO` (`0x1D075`), plus `FL INI` / `EE INI` init messages — but **no**
+`VERIFY` / `CRC` / `CHECKSUM` banner appears anywhere in the status-string blocks, weakly
+suggesting there is no user-visible verification step. The serial receive/framing that
+feeds a new image in is woven into a multi-purpose ~3.6 KB handler (`FUN_CODE_00A738`) and
+is not cleanly separable by static analysis.
+
 ## The settings engine
 
 The large consumers of the EEPROM read wrapper are `FUN_CODE_00FDAA` (~6.4 KB) and
