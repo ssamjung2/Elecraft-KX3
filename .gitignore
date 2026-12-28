@@ -25,3 +25,7 @@ fdsp0152.hex
 
 # Local copies of Elecraft's copyrighted manuals — keep local, don't publish.
 manuals/*.pdf
+
+# Local working notes — feasibility / development scratch, keep local, don't publish.
+adding-digital-modes.md
+ffwnotes.rtf
