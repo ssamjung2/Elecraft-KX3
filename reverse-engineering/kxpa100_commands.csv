@@ -1,0 +1,21 @@
+# KX3 -> KXPA100 amplifier control commands found in fmcu0302.hex (v03.02)
+# The KX3 drives an attached KXPA100 100W amp over the control link using the amp's
+# '^'-prefixed serial protocol. Meanings cross-checked against the Elecraft KXPA100
+# Serial Command Reference (fw 01.18). GET/SET per that reference.
+command,meaning
+^RV,amp firmware revision (GET)
+^OP,"operate / standby — PA bypass relay (^OP0=standby, ^OP1=operate)"
+^PF,"forward power output, 0.1 W units (GET)"
+^TM,heat-sink temperature (GET)
+^TP,tune poll (GET)
+^FL,fault read; ^FLC clears the FAULT LED
+^BN,band number 00-10 (GET/SET)
+^AN,ATU antenna select (^AN1 / ^AN2; ^AN0 = next)
+^AT,attenuator enable/disable
+^MD,ATU mode (^MDA auto / ^MDB bypass / ^MDM manual)
+^FT,ATU full-search tune
+^TU,ATU-installed query (GET)
+^EM,ATU erase frequency memory
+^JA,JA (Japan) mobile power-limit related (see amp ^AD reason 'J')
+# Other '^'-prefixed tokens also present but not confirmed against the reference
+# (may be internal/undocumented or incidental byte sequences): ^AP8 ^BC ^CP ^IP ^JP ^KP ^MP ^QP

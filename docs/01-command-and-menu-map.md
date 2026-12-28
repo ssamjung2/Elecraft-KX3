@@ -129,6 +129,25 @@ name, for display: `=`→BT, `*`→SK, `(`→KN, `+`→AR, `%`→AS, `!`→VE, `
 character set used on the send side (keyer and canned messages), distinct from the decode
 tree above.
 
+## The KXPA100 amplifier link
+
+When an Elecraft **KXPA100** 100 W amplifier is attached, the KX3 MCU controls and monitors it
+over the control cable using the amplifier's own **`^`-prefixed** serial protocol (distinct
+from the KX3's CAT commands). The firmware carries the command strings it sends; the confirmed
+set — cross-checked against the KXPA100 Serial Command Reference — is in
+[`reverse-engineering/kxpa100_commands.csv`](../reverse-engineering/kxpa100_commands.csv).
+
+- **Monitoring:** `^PF` (forward power), `^TM` (heat-sink temperature), `^FL` (fault; `^FLC`
+  clears the fault LED), `^TP` (tune poll), `^RV` (amp firmware revision).
+- **Control:** `^OP0`/`^OP1` (standby/operate), `^BN` (band), `^AN1`/`^AN2` (antenna), `^AT`
+  (attenuator), `^MD` (ATU mode: auto/bypass/manual), `^FT` (ATU full-search tune), `^TU` (ATU
+  installed), `^EM` (erase ATU memory).
+
+The amplifier's fault vocabulary also appears in the image (`PA ALC+`, `TXa 5V+`, `TX TMP+`,
+`XFAULT`, `LO SPPLY`, `HI CUR` …), so the KX3 surfaces KXPA100 faults on its own display. This
+is the same pattern as the PX3 link — a short, documented inter-device command set over a
+serial control line.
+
 ## Status & fault strings
 
 At **`0x1F008`** is a block of 7–8 character status/fault labels shown on the display:
