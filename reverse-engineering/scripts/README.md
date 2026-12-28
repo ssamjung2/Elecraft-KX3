@@ -13,6 +13,15 @@ them from Ghidra's Script Manager against a project set up for the PIC-18 proces
 - **`Kx3Disp2.java`** — lists cross-references to the flash table addresses (command,
   menu, Morse tables), used to find who reads them.
 
+## CAT tool (Python)
+
+- **`kx3_cat.py`** — reads the KX3's menu settings over the serial port (CAT `MN`/`MP`/`MQ`)
+  into a JSON **snapshot**, **diff**s two snapshots, and offers a **read-only `ER` probe**
+  to help decode the raw-EEPROM command format. Needs `pyserial` (`pip install pyserial`).
+  Not a Ghidra script; run it from a normal shell. See
+  [docs/04-reading-settings-over-cat.md](../../docs/04-reading-settings-over-cat.md).
+  Example: `python3 kx3_cat.py snapshot --port /dev/tty.usbserial-XXXX --baud 38400`
+
 > Note: because the PIC18 uses banked/FSR-indirect data access and reads flash tables via
 > `TBLPTR`, many of these xref queries legitimately return "(none)" — that absence is the
 > finding, not a bug (see the [contributing guide](../../CONTRIBUTING.md)).
