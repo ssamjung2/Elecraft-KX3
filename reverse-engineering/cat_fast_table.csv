@@ -1,0 +1,26 @@
+order,cmd,meaning
+1,IF,General transceiver information (the big status poll)
+2,FA,VFO A frequency
+3,FB,VFO B frequency
+4,FR,Receive VFO select
+5,FT,Transmit VFO select
+6,PA,Preamp on/off
+7,RA,RX attenuator
+8,AN,Antenna selection
+9,GT,AGC time constant / on-off
+10,NB,Noise blanker
+11,KS,Keyer speed
+12,PC,Power control (TX output power)
+13,FW,Filter bandwidth (legacy FW form)
+14,AG,AF gain
+15,RG,RF gain
+16,IS,IF shift
+17,DT,DATA sub-mode
+18,MG,Mic gain
+19,CP,Speech compression
+20,LN,Link VFOs
+21,SB,Sub receiver / dual watch on-off
+22,RT,RIT control
+23,RO,RIT/XIT offset (absolute)
+24,MD,Operating mode
+25,BW,Filter bandwidth

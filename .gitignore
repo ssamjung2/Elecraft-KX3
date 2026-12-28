@@ -19,6 +19,7 @@ fdsp0152.hex
 !reverse-engineering/kxpa100_commands.csv
 !reverse-engineering/varicode_table.csv
 !reverse-engineering/baudot_table.csv
+!reverse-engineering/cat_fast_table.csv
 
 # macOS
 .DS_Store

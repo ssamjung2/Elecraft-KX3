@@ -199,3 +199,38 @@ temperature climbs.
 ---
 
 *Next: [DSP & open questions →](02-dsp-and-open-questions.md) · [Back to README](../README.md)*
+
+## How CAT commands are dispatched: a 25-command fast path
+
+The host serial port (USART1) feeds a CAT parser that accumulates a two-letter command, its
+optional argument, and the `;` terminator. Dispatch is **two-tier**:
+
+**Tier 1 — a 25-command fast table.** A table at `0x1DA53` in the MCU's data region holds 25
+two-letter command codes as raw ASCII, back to back:
+
+> `IF FA FB FR FT PA RA AN GT NB KS PC FW AG RG IS DT MG CP LN SB RT RO MD BW`
+
+Immediately after the 50 bytes of command codes sits a **per-command bit-flag array** (`40 80 20 10
+01 02 08 04 …`, single-bit masks in a fixed order) — one property bit per command, packed eight to a
+byte. Like the other MCU tables (Morse at `0x1D82B`, Varicode at `0x1CA82`), the parser reaches this
+table through a 24-bit program-memory pointer built in scratch registers (`0x49`–`0x4D`) and read
+with the table-pointer unit. Full list: [`cat_fast_table.csv`](../reverse-engineering/cat_fast_table.csv).
+
+What stands out is *which* 25 commands these are: frequency and VFO (`IF FA FB FR FT`), mode and
+filter (`MD BW FW IS DT`), the gains (`AG RG MG PC`), and the front-end/DSP controls (`PA RA AN GT
+NB CP`), plus RIT and sub-RX. These are exactly the **real-time, frequently-polled operating
+parameters** — the set a panadapter, logger, or contest macro reads or writes continuously. The
+[PX3 serial bridge](https://github.com/ssamjung2/Elecraft-PX3) polls this same hot set (`IF`, `FA`,
+`MD`, …). So the fast table is best understood as the firmware's **hot-command cache**, keeping the
+high-traffic commands off the slower general path.
+
+**Tier 2 — the general command set.** Every other CAT command is handled off the fast path. The
+non-tabled commands dispatch through a **computed/index path** rather than a readable chain of
+two-letter comparisons, so a clean 1:1 static enumeration of them from the decompile isn't
+practical. The authoritative list of the full command set is Elecraft's *K3/KX3/KX2 Programmer's
+Reference* — this project doesn't reproduce it; it documents the firmware's **dispatch structure**,
+not the command catalogue.
+
+(For contrast: the front-panel key/event handler, `FUN_CODE_00fdaa`, *is* a large explicit
+switch — but it dispatches key and tap/hold **event codes**, e.g. `0x10`/`0x1C`/`0x1D`, not CAT
+commands. It's a separate mechanism and shouldn't be mistaken for the CAT parser.)
