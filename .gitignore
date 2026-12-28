@@ -30,3 +30,6 @@ manuals/*.pdf
 # Local working notes — feasibility / development scratch, keep local, don't publish.
 adding-digital-modes.md
 ffwnotes.rtf
+
+# Local DSP (SHARC) analysis — derivative work, keep local until reviewed for publishing.
+local-dsp-analysis/
