@@ -89,4 +89,23 @@ this repo (they're Elecraft's copyrighted firmware) — supply your own.
 
 ---
 
+## External interfaces
+
+Beyond the two processors, the control MCU talks to the outside world over three kinds of
+serial/bus link — each mapped elsewhere in these notes:
+
+- **Host / PC CAT** — the standard K3/KX3 command set over the serial port (ACC1 / KXUSB /
+  KXSER); see the [command & menu map](01-command-and-menu-map.md) and
+  [reading settings over CAT](04-reading-settings-over-cat.md). A connected **PX3** panadapter
+  sits inline on this link and *snoops* the KX3's responses to drive its display (documented
+  from the PX3 side in the companion
+  [PX3 project](https://github.com/ssamjung2/Elecraft-PX3)).
+- **KXPA100 amplifier** — when the 100 W amp is attached, the MCU controls and monitors it with
+  the amp's `^`-prefixed protocol over the control cable (see
+  [the KXPA100 amplifier link](01-command-and-menu-map.md#the-kxpa100-amplifier-link)).
+- **Non-volatile storage** — an I2C config EEPROM (24LC16) plus two SPI devices, a 25LC512
+  EEPROM and the M25PX16 flash the DSP boots from (see [stored settings](03-stored-settings.md)).
+
+---
+
 *Next: [Command & menu map →](01-command-and-menu-map.md) · [Back to README](../README.md)*
