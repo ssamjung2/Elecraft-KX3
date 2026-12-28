@@ -27,9 +27,10 @@ New to this? Read in this order:
 2. **[Command & menu map](docs/01-command-and-menu-map.md)** — the CAT serial parser, the
    command-code table, the full MENU label set, the menu help text, the Morse character
    table, and the status/fault strings.
-3. **[Stored settings](docs/03-stored-settings.md)** — the non-volatile memory map: the I2C config EEPROM, the SPI EEPROM, and the SPI flash the DSP boots from (and the MCU can reprogram).
-4. **[Reading settings over CAT](docs/04-reading-settings-over-cat.md)** — reading/setting every menu value over the serial port (`MN`/`MP`/`MQ`), the raw `ER`/`EW` EEPROM commands, and the `DL` DSP-command trace.
-5. **[DSP & open questions](docs/02-dsp-and-open-questions.md)** — what's known about the
+3. **[Text modes: CW, RTTY & PSK31](docs/05-text-modes.md)** — how the KX3 encodes/decodes the three text modes: the Morse, Baudot (ITA2), and PSK31 Varicode tables (all in the MCU), and the DSP/MCU split.
+4. **[Stored settings](docs/03-stored-settings.md)** — the non-volatile memory map: the I2C config EEPROM, the SPI EEPROM, and the SPI flash the DSP boots from (and the MCU can reprogram).
+5. **[Reading settings over CAT](docs/04-reading-settings-over-cat.md)** — reading/setting every menu value over the serial port (`MN`/`MP`/`MQ`), the raw `ER`/`EW` EEPROM commands, and the `DL` DSP-command trace.
+6. **[DSP & open questions](docs/02-dsp-and-open-questions.md)** — what's known about the
    SHARC DSP image, why it resists static analysis, and the prioritized list of what's
    still unresolved on both processors.
 

@@ -1,0 +1,36 @@
+# Elecraft KX3 RTTY Baudot/ITA2 table (US-TTY variant)
+# Source: fmcu0302.hex (v03.02). letters @0x1D8A2, figures @0x1D8C2 (32 entries each,
+# internal index 0-31). 0x80=FIGS shift, 0x81=LTRS shift.
+index,bits,letters,figures
+0,00000,E,3
+1,00001,LF,LF
+2,00010,A,-
+3,00011, , 
+4,00100,S,'
+5,00101,I,8
+6,00110,U,7
+7,00111,CR,CR
+8,01000,D,#
+9,01001,R,4
+10,01010,J,BEL?
+11,01011,N,","
+12,01100,F,@
+13,01101,C,:
+14,01110,K,(
+15,01111,T,5
+16,10000,Z,+
+17,10001,L,)
+18,10010,W,2
+19,10011,H,$
+20,10100,Y,6
+21,10101,P,0
+22,10110,Q,1
+23,10111,O,9
+24,11000,B,?
+25,11001,G,*
+26,11010,FIGS,FIGS
+27,11011,M,.
+28,11100,X,/
+29,11101,V,=
+30,11110,LTRS,LTRS
+31,11111,NUL,<a0>
