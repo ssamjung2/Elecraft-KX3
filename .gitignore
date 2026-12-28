@@ -33,3 +33,6 @@ ffwnotes.rtf
 
 # Local DSP (SHARC) analysis — derivative work, keep local until reviewed for publishing.
 local-dsp-analysis/
+
+# Extracted manual text (derivative of copyrighted manuals) — keep local.
+manuals/*.txt
