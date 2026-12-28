@@ -160,3 +160,5 @@ serial/bus link — each mapped elsewhere in these notes:
 ---
 
 *Next: [Command & menu map →](01-command-and-menu-map.md) · [Back to README](../README.md)*
+
+> See also: [Shared Elecraft heritage: KX3 and PX3](07-elecraft-heritage.md) — the design and protocol lineage common to both radios.
