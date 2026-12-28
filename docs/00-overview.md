@@ -114,6 +114,32 @@ this repo (they're Elecraft's copyrighted firmware) — supply your own.
 
 ---
 
+## The KX3 in the station
+
+The KX3's control MCU is the hub of a small ecosystem — a PC (or none), a PX3 panadapter, and a
+KXPA100 amplifier can all be attached, and inside the radio the MCU drives the DSP and the
+storage. Each link is reverse-engineered in these notes (the PX3 side lives in the companion
+[PX3 project](https://github.com/ssamjung2/Elecraft-PX3)).
+
+```mermaid
+flowchart LR
+    PC["PC / CAT software"]
+    PX3["PX3 panadapter<br/>snoops CAT, draws spectrum"]
+    AMP["KXPA100<br/>amplifier + ATU"]
+    subgraph KX3["KX3 transceiver"]
+      MCU["PIC18 control MCU<br/>front panel, CAT, text codecs"]
+      DSP["ADSP-21479 DSP<br/>RX/TX signal chain"]
+      FL["M25PX16 flash<br/>DSP boot image"]
+      EE["24LC16 + 25LC512<br/>config / messages"]
+    end
+    PC <-->|CAT| PX3
+    PX3 <-->|CAT| MCU
+    MCU <-->|control + codec| DSP
+    DSP --> FL
+    MCU --> EE
+    MCU -->|amp control| AMP
+```
+
 ## External interfaces
 
 Beyond the two processors, the control MCU talks to the outside world over three kinds of
